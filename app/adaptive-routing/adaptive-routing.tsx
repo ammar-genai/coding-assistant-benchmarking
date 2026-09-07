@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { Policy, routeTask, tasks } from './router';
+import { openWeightRun, Policy, routeTask, tasks } from './router';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const path = (value:string) => `${basePath}${value}`;
@@ -38,6 +38,7 @@ export function AdaptiveRouting() {
     <section className="ar-sources"><strong>REFERENCE PATTERNS</strong><p>These are original synthetic task designs inspired by established evaluation formats; they are not copied benchmark instances.</p><div><a href="https://github.com/SWE-bench/SWE-bench">SWE-bench ↗</a><a href="https://openai.com/index/swe-lancer/">SWE-Lancer ↗</a><a href="https://www.tbench.ai/benchmarks">Terminal-Bench ↗</a><a href="https://metr.org/blog/2024-11-22-evaluating-r-and-d-capabilities-of-llms/">RE-Bench ↗</a></div></section>
 
     <section className="ar-truth"><strong>Current evidence boundary</strong><p>This router is a transparent policy prototype. The Operations incident validates one full route, including a failed economical worker and successful fallback. It does not yet prove that these assignments are optimal across all twelve task families.</p><a href={path('/control-room/')}>Inspect the recorded run →</a></section>
+    <section className="ar-recorded" aria-label="Recorded open-weight run"><div><span>RECORDED TRIAL / OPEN WEIGHTS</span><h2>{openWeightRun.task}</h2><p>{openWeightRun.route}</p></div><div className="ar-recorded-facts"><div><small>Baseline</small><strong>{openWeightRun.baseline}</strong></div><div><small>Independent result</small><strong>{openWeightRun.result}</strong></div><div><small>Final audit</small><strong>{openWeightRun.audit}</strong></div><div><small>Metered spend</small><strong>{openWeightRun.spend}</strong></div></div><p className="ar-recorded-caveat">{openWeightRun.caveat}</p></section>
     <footer className="ar-footer"><a href={path('/')}>← Field study</a><span>SCOPE · COST · RISK · EVIDENCE <b>/ ROUTE BEFORE RUN</b></span></footer>
   </main>;
 }

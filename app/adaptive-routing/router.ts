@@ -23,6 +23,16 @@ export type RouteStage = {
   optional?: boolean;
 };
 
+export const openWeightRun = {
+  task: 'AR8 · Harden an authorization boundary',
+  route: 'GLM 5.3 → Qwen3-Coder-Next → GLM 5.3 Flash',
+  baseline: '2/10 external checks',
+  result: '10/10 external checks',
+  audit: 'ACCEPT with evidence gaps',
+  spend: '$0.46 metered',
+  caveat: 'The candidate-authored regression suite was broken (0/18); the independent evaluator remained the acceptance gate.',
+};
+
 export const tasks: RoutingTask[] = [
   { id:'AR1', title:'Map an unfamiliar repository', family:'Understanding', standard:'Repository comprehension', brief:'Explain architecture, execution paths, ownership boundaries, and likely change points without editing files.', complexity:1, ambiguity:2, risk:1, context:3, testability:2, acceptance:['No workspace changes','Claims cite concrete files','Critical path and uncertainty identified'] },
   { id:'AR2', title:'Repair a localized issue', family:'Issue resolution', standard:'SWE-bench pattern', brief:'Fix a reproducible edge-case bug in an existing repository with a narrow patch.', complexity:2, ambiguity:2, risk:2, context:2, testability:5, acceptance:['Reproduction fails before the fix','Visible and withheld tests pass','Patch stays within expected scope'] },
