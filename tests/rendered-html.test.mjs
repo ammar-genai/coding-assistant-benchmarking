@@ -137,4 +137,22 @@ test("server-renders the evidence-based Control Room and homepage entry", async 
   assert.match(home, /href="\/control-room\/"/);
   assert.match(home, /Enter the AI Control Room/);
   assert.match(home, /RECORDED MULTI-ASSISTANT RUN/);
+  assert.match(home, /href="\/adaptive-routing\/"/);
+});
+
+test("server-renders the adaptive routing task pack", async () => {
+  const response = await render('/adaptive-routing');
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Adaptive Routing Lab \| Coding Intelligence Field Study/);
+  assert.match(html, /Match the workflow/);
+  assert.match(html, /12 standard patterns/);
+  assert.match(html, /Recover a concurrent event system/);
+  assert.match(html, /Repair a localized issue/);
+  assert.match(html, /Restore a broken service environment/);
+  assert.match(html, /Choose between implementation proposals/);
+  assert.match(html, />SWE-bench ↗<\/a>/);
+  assert.match(html, />Terminal-Bench ↗<\/a>/);
+  assert.match(html, /Current evidence boundary/);
+  assert.match(html, /href="\/control-room\/"/);
 });

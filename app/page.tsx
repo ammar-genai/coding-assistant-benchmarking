@@ -306,6 +306,7 @@ export default function Home() {
               <a className="button button-primary" href="#story">Explore the evidence</a>
               <a className="button button-secondary" href={sitePath("/lab/")}>Enter the research lab</a>
               <a className="button button-secondary" href={sitePath("/control-room/")}>AI Control Room →</a>
+              <a className="button button-secondary" href={sitePath("/adaptive-routing/")}>Adaptive Routing →</a>
             </div>
           </div>
 
@@ -333,6 +334,11 @@ export default function Home() {
         <section className="control-room-entry" aria-label="AI Control Room">
           <div><p>NEW / RECORDED MULTI-ASSISTANT RUN</p><h2>Astra plans. Qwen stalls. The system recovers.</h2><span>Replay the real operations incident across Codex, OpenCode, Claude Code, and Pi. Inspect every handoff, test gate, cost label, failure, review finding, and repair.</span></div>
           <a href={sitePath("/control-room/")}>Enter the AI Control Room <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section className="adaptive-routing-entry" aria-label="Adaptive Routing Lab">
+          <div><p>NEW / ROUTING POLICY EXPLORER</p><h2>Match model spend to task complexity.</h2><span>Choose from twelve standard coding-agent task patterns and see how risk, ambiguity, context, and testability change the recommended workflow.</span></div>
+          <a href={sitePath("/adaptive-routing/")}>Open Adaptive Routing <span aria-hidden="true">→</span></a>
         </section>
 
         <section className="narrative-section" id="story">
