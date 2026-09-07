@@ -120,3 +120,21 @@ test("server-renders the research application lab", async () => {
   assert.match(html, /Read-only Audit MCP/);
   assert.match(html, /A five-step audience demo/);
 });
+
+test("server-renders the evidence-based Control Room and homepage entry", async () => {
+  const response = await render('/control-room');
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /AI Control Room \| Coding Intelligence Field Study/);
+  assert.match(html, /Astra diagnoses/);
+  assert.match(html, /Qwen stalls/);
+  assert.match(html, /No agents are running/);
+  assert.match(html, /Play replay/);
+  assert.match(html, /Recorded run complete/);
+  assert.match(html, /href="\/control-room\/operations-incident.json"/);
+  assert.match(html, /href="\/operations\/"/);
+  const home = await (await render()).text();
+  assert.match(home, /href="\/control-room\/"/);
+  assert.match(home, /Enter the AI Control Room/);
+  assert.match(home, /RECORDED MULTI-ASSISTANT RUN/);
+});
