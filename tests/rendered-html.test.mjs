@@ -151,6 +151,8 @@ test("server-renders the adaptive routing task pack", async () => {
   assert.match(html, /Repair a localized issue/);
   assert.match(html, /Restore a broken service environment/);
   assert.match(html, /Choose between implementation proposals/);
+  assert.match(html, /Fix a reproducible edge-case bug in an existing repository with a narrow patch/);
+  assert.match(html, /Diagnose and repair a multi-process service using logs, configuration, shell tools, and health checks/);
   assert.match(html, />SWE-bench ↗<\/a>/);
   assert.match(html, />Terminal-Bench ↗<\/a>/);
   assert.match(html, /Current evidence boundary/);
