@@ -748,6 +748,17 @@ button {
   background: #e8e2d4;
 }
 
+.ergo-study { background: #f1eee4; }
+.ergo-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 28px 0; }
+.ergo-summary div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.ergo-summary span { display: block; font-size: 12px; }
+.ergo-summary strong { display: block; font-size: clamp(26px, 4vw, 44px); margin-top: 8px; }
+.ergo-method, .ergo-caption { font-size: 12px; line-height: 1.7; }
+.ergo-caption { text-align: left; padding: 14px; }
+.ergo-notes { max-width: 920px; font-size: 14px; line-height: 1.75; }
+.ergo-notes p { margin-top: 20px; }
+.ergo-notes a { display: inline-block; margin-top: 14px; text-underline-offset: 4px; }
+
 .metric-switcher {
   display: inline-flex;
   gap: 5px;

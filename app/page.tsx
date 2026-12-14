@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import ErgoStudy from "./ergo-study";
 
 type Metric = "quality" | "time" | "cost";
 
@@ -250,6 +251,7 @@ const navItems = [
   ["assistants", "Assistants"],
   ["phase-one", "Phase 1"],
   ["phase-two", "Phase 2"],
+  ["ergo-study", "Ergo"],
   ["applications", "Applications"],
   ["orchestration", "Workflow"],
   ["methods", "Methods"],
@@ -639,6 +641,8 @@ export default function Home() {
             <p>The $1.9067 difference cannot be allocated by model. Per-route cost rankings are provisional; the account balance is the safer budget figure.</p>
           </div>
         </section>
+
+        <ErgoStudy basePath={basePath} />
 
         <section className="application-section" id="applications">
           <div className="section-intro split-intro">

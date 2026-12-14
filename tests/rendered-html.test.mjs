@@ -77,6 +77,19 @@ test("server-renders the self-contained public task briefs", async () => {
   assert.doesNotMatch(html, /href="https:\/\/github\.com\/ammar-genai\/coding-assistant-benchmarking/);
 });
 
+test("keeps the Ergo follow-up separate from the historical model ranking", async () => {
+  const html = await (await render()).text();
+  const section = html.match(/<section[^>]*id="ergo-study"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, "Ergo section is present");
+  assert.match(section, /Amazon Ergo, through OpenCode/);
+  assert.match(section, /do not enter the Phase 2 rankings/);
+  assert.match(section, /T10 · Concurrent event projector · 1/);
+  assert.match(section, /T10 · Concurrent event projector · 2/);
+  assert.match(section, /OpenCode-reported cost/);
+  assert.match(section, /href="\/ergo-study.json"/);
+  assert.equal((section.match(/<tbody>[\s\S]*?<\/tbody>/)?.[0].match(/<tr>/g) ?? []).length, 6);
+});
+
 test("server-renders the synthetic trade capture workspace", async () => {
   const response = await render("/trade-capture");
   assert.equal(response.status, 200);

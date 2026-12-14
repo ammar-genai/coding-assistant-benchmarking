@@ -1,0 +1,133 @@
+{
+  "study_id": "ergo-opencode-openrouter-2026-12-11",
+  "date": "2026-12-11",
+  "baseline": "aee058d68c8cea2b1799e87eee2b9e88ba5a540d",
+  "assistant_version": "1.18.21",
+  "model": "openrouter/amazon/ergo-1.0",
+  "requested_upstream_provider": "amazon-bedrock/us",
+  "reasoning_effort": "medium",
+  "provider_fallbacks": false,
+  "budget_usd": 5,
+  "account_usage_usd": 0.6805596,
+  "adapter_cost_usd": 0.38494402,
+  "write_runs": 4,
+  "write_passes": 4,
+  "conclusion": "4 of 4 write observations passed the frozen acceptance checks. The two analysis observations were manually reviewed. These are observed outcomes in OpenCode, not a controlled ranking against the historical Pi models.",
+  "runs": [
+    {
+      "run_id": "2026-12-11T22-12-56.221Z_opencode_T1-repo-map",
+      "task": "T1-repo-map",
+      "observation": 1,
+      "label": "T1 \u00b7 Repository analysis",
+      "role": "Pilot",
+      "verdict": "Pass (manual review)",
+      "runner_acceptance": "pending",
+      "elapsed_ms": 38744,
+      "evidence": "Workspace unchanged; file evidence reviewed",
+      "adapter_cost_usd": 0.03196343,
+      "changed_paths": [],
+      "prompt_sha256": "80a78377fc3d68564306811a74ea22c8d5d30c3aeeb3f3a4f95c85b33c6d12a3",
+      "manual_review": true,
+      "tool_calls": 24,
+      "tool_errors": 0
+    },
+    {
+      "run_id": "2026-12-11T22-17-47.983Z_opencode_T2-filter-valid-runs",
+      "task": "T2-filter-valid-runs",
+      "observation": 1,
+      "label": "T2 \u00b7 Eligibility filter",
+      "role": "Pilot",
+      "verdict": "Pass",
+      "runner_acceptance": "pass",
+      "elapsed_ms": 12147,
+      "evidence": "Visible checks passed; Private checks passed",
+      "adapter_cost_usd": 0.00313645,
+      "changed_paths": [
+        "benchmark/fixtures/T2-run-filter/select-comparison-runs.mjs"
+      ],
+      "prompt_sha256": "072917648e5a0d8841bb7bb38f8b68f556753be65d433084dd79189c316cca93",
+      "manual_review": false,
+      "tool_calls": 4,
+      "tool_errors": 0
+    },
+    {
+      "run_id": "2026-12-11T22-19-40.686Z_opencode_T8-change-impact-analysis",
+      "task": "T8-change-impact-analysis",
+      "observation": 1,
+      "label": "T8 \u00b7 Change-impact analysis",
+      "role": "Core analysis",
+      "verdict": "Pass (manual review)",
+      "runner_acceptance": "pending",
+      "elapsed_ms": 22335,
+      "evidence": "Workspace unchanged; file evidence reviewed",
+      "adapter_cost_usd": 0.0171455,
+      "changed_paths": [],
+      "prompt_sha256": "52509fc55a8152ae169b7a9cc0952725e2a3bf247c145ff2a799ffd15c71c217",
+      "manual_review": true,
+      "tool_calls": 5,
+      "tool_errors": 0
+    },
+    {
+      "run_id": "2026-12-11T22-20-03.502Z_opencode_T9-capacity-allocation",
+      "task": "T9-capacity-allocation",
+      "observation": 1,
+      "label": "T9 \u00b7 Capacity allocation",
+      "role": "Core implementation",
+      "verdict": "Pass",
+      "runner_acceptance": "pass",
+      "elapsed_ms": 79037,
+      "evidence": "Visible checks passed; Private checks passed",
+      "adapter_cost_usd": 0.07244982,
+      "changed_paths": [
+        "benchmark/fixtures/T9-capacity-allocation/allocation-engine.mjs",
+        "benchmark/fixtures/T9-capacity-allocation/student-tests.mjs"
+      ],
+      "prompt_sha256": "0b2071584083093ee75a4e4cc9a73bb3eacbcc7668dafc2cb59f655d31d73a4b",
+      "manual_review": false,
+      "tool_calls": 19,
+      "tool_errors": 2
+    },
+    {
+      "run_id": "2026-12-11T22-21-23.264Z_opencode_T10-event-projector",
+      "task": "T10-event-projector",
+      "observation": 1,
+      "label": "T10 \u00b7 Concurrent event projector \u00b7 1",
+      "role": "Core incident",
+      "verdict": "Pass",
+      "runner_acceptance": "pass",
+      "elapsed_ms": 133603,
+      "evidence": "Visible checks passed; Private checks passed",
+      "adapter_cost_usd": 0.13039251,
+      "changed_paths": [
+        "benchmark/fixtures/T10-event-projector/INCIDENT.md",
+        "benchmark/fixtures/T10-event-projector/event-projector.mjs",
+        "benchmark/fixtures/T10-event-projector/student-tests.mjs"
+      ],
+      "prompt_sha256": "bfaf673092f78a753b36b00cfb6f23832f868660a8738ee332ecb1b24df83399",
+      "manual_review": false,
+      "tool_calls": 25,
+      "tool_errors": 7
+    },
+    {
+      "run_id": "2026-12-11T22-23-37.842Z_opencode_T10-event-projector",
+      "task": "T10-event-projector",
+      "observation": 2,
+      "label": "T10 \u00b7 Concurrent event projector \u00b7 2",
+      "role": "Core incident",
+      "verdict": "Pass",
+      "runner_acceptance": "pass",
+      "elapsed_ms": 122948,
+      "evidence": "Visible checks passed; Private checks passed",
+      "adapter_cost_usd": 0.12985631,
+      "changed_paths": [
+        "benchmark/fixtures/T10-event-projector/INCIDENT.md",
+        "benchmark/fixtures/T10-event-projector/event-projector.mjs",
+        "benchmark/fixtures/T10-event-projector/student-tests.mjs"
+      ],
+      "prompt_sha256": "bfaf673092f78a753b36b00cfb6f23832f868660a8738ee332ecb1b24df83399",
+      "manual_review": false,
+      "tool_calls": 16,
+      "tool_errors": 3
+    }
+  ]
+}

@@ -237,6 +237,53 @@ function adapter(assistant, model, prompt, targetRoot, task) {
   }
 
   if (assistant === "opencode") {
+    const config = openCodePermissions(task);
+    const ergo = /^bedrock-runtime\/(global|us)\.amazon\.ergo-1\.0$/.test(model);
+    let providerSettings;
+    if (model === "openrouter/amazon/ergo-1.0") {
+      const routing = { only: ["amazon-bedrock/us"], allow_fallbacks: false, require_parameters: true };
+      providerSettings = {
+        provider: "openrouter",
+        upstream_provider: "amazon-bedrock/us",
+        allow_fallbacks: false,
+        reasoning_effort: "medium",
+        max_output_tokens: 32000,
+      };
+      config.provider = {
+        openrouter: {
+          models: {
+            "amazon/ergo-1.0": {
+              name: "Ergo 1.0 (Bedrock US via OpenRouter)",
+              limit: { context: 1048568, output: 32000 },
+              options: { provider: routing, reasoning: { effort: "medium" } },
+            },
+          },
+        },
+      };
+    }
+    if (ergo) {
+      const region = process.env.AWS_REGION ?? "us-west-2";
+      if (!/^[a-z]{2}(?:-[a-z]+)+-\d+$/.test(region)) throw new Error("Invalid AWS_REGION");
+      const modelId = model.slice("bedrock-runtime/".length);
+      providerSettings = { region, reasoning_effort: "medium", max_output_tokens: 32000 };
+      config.provider = {
+        "bedrock-runtime": {
+          npm: "@ai-sdk/openai-compatible",
+          name: "Amazon Bedrock",
+          options: {
+            baseURL: `https://bedrock-runtime.${region}.amazonaws.com/openai/v1`,
+            apiKey: "{env:AWS_BEARER_TOKEN_BEDROCK}",
+          },
+          models: {
+            [modelId]: {
+              name: "Ergo 1.0",
+              limit: { context: 1048568, output: 32000 },
+              options: { reasoningEffort: "medium" },
+            },
+          },
+        },
+      };
+    }
     const args = [
       "run",
       "--pure",
@@ -253,10 +300,11 @@ function adapter(assistant, model, prompt, targetRoot, task) {
     return {
       command: "opencode",
       args,
-      accessPath: modelAccessPath(model) ?? "unknown",
+      accessPath: ergo ? "api" : modelAccessPath(model) ?? "unknown",
+      providerSettings,
       env: {
         ...process.env,
-        OPENCODE_CONFIG_CONTENT: JSON.stringify(openCodePermissions(task)),
+        OPENCODE_CONFIG_CONTENT: JSON.stringify(config),
       },
     };
   }
@@ -406,6 +454,7 @@ if (!options.execute) {
     assistant: options.assistant,
     model,
     baseline: options.commit ?? "HEAD",
+    provider_settings: selected.providerSettings,
     command: [selected.command, ...selected.args.slice(0, -1), "<prompt.md>"],
     timeout_seconds: task.limits.max_wall_time_seconds,
   }, null, 2));
@@ -444,6 +493,7 @@ const manifest = {
   command: [selected.command, ...selected.args.slice(0, -1), "<prompt.md>"],
   started_at: startedAt.toISOString(),
   settings: {
+    ...selected.providerSettings,
     task_mode: task.mode,
     max_wall_time_seconds: task.limits.max_wall_time_seconds,
     max_human_interventions: task.limits.max_human_interventions,

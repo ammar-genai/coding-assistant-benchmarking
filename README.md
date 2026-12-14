@@ -21,6 +21,7 @@ The public repository contains only compiled presentation artifacts. This privat
 - [`benchmark/reports/phase-2/PHASE-2-COMPREHENSIVE.md`](benchmark/reports/phase-2/PHASE-2-COMPREHENSIVE.md) — detailed neutral Pi model comparison
 - [`benchmark/reports/final-study-report.md`](benchmark/reports/final-study-report.md) — cross-phase findings
 - [`RESUME.md`](RESUME.md) — chronological project record and continuation context
+- [`benchmark/reports/ergo-opencode-openrouter-2026-12-11.md`](benchmark/reports/ergo-opencode-openrouter-2026-12-11.md) — separate six-observation Ergo/OpenCode follow-up, with results on the website
 
 ## What was evaluated
 
